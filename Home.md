@@ -13,8 +13,22 @@ Launching management server manually
 ```
 docker run -d --restart=always -p 8080:8080 rancher/server
 ```
+
 Add Hosts
+  - go to UI (eg. http://172.19.8.100:8080). 
+  - go to Infrastructure > Hosts, and click Add Host.
+  - copy a command to use to add hosts, and edit command and insert "-e CATTLE_AGENT_IP=<server_ip>"
 ```
+docker run -e CATTLE_AGENT_IP=172.19.8.3 -d --privileged -v /var/run/docker.sock:/var/run/docker.sock rancher/agent:v0.8.2 http://172.19.8.100:8080/v1/scripts/1A009C4AA50B75158D5D:1446742800000:Vd9dCcRD64laYPibNxlrWGkyFHE
+```
+
+Create Containers through UI
+  - In the newly added host, click *+Add Container*
+
+Create Containers through Docker CLI
+```
+docker run -it --name=app3 ubuntu:14.04.2  # docker daemon assigned ip
+docker run -it --label io.rancher.container.network=true  --name=app4 ubuntu:14.04.2 # Rancher’s overlay network
 ```
 
 ## RancherOS ##
