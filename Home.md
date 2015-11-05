@@ -31,6 +31,30 @@ docker run -it --name=app3 ubuntu:14.04.2  # docker daemon assigned ip
 docker run -it --label io.rancher.container.network=true  --name=app4 ubuntu:14.04.2 # Rancher’s overlay network
 ```
 
+Create a Multi-Container Application through UI
+  - LB -> WordPress -> MySQL
+  - UI > Applications > Get Started page 
+    - Add Service -> database -> Advanced option -> MYSQL_ROOT_PASSWORD=pass1
+    - Add Service -> mywordpress -> Addd database service in Service Links 
+    - Add Service -> Add Load Balancer -> Set target port
+  - Open web browser and check "host_IP:public_port"
+
+Create a Multi-Container Application through CLI
+  - UI > Stacks > Export Config : download  docker-compose.yml and rancher-compose.yml
+  - Applications > Stacks : download rancher-composer located on the the upper right corner page
+  - Settings > API & Keys : click "Add API Key" and save it
+  - Set up environment variables
+```
+$ export RANCHER_URL=http://server_ip:8080/
+$ export RANCHER_ACCESS_KEY=<username_of_key>
+$ export RANCHER_SECRET_KEY=<password_of_key>
+```
+  - Run command in the directory saved docker-compose.yml and rancher-compose.yml
+```
+rancher-compose -p NewWordpress up
+```
+
+
 ## RancherOS ##
 Running RancherOS 
 ```bash
