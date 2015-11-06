@@ -1,1 +1,1 @@
-TBD
+* [Rancher Convoy adds Amazon EBS support with 0.3 release](http://rancher.com/rancher-convoy-adds-amazon-ebs-support-with-0-3-release/)
