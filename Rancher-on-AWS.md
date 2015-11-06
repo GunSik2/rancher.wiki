@@ -25,3 +25,12 @@ sudo docker run -e CATTLE_AGENT_IP=<host_ip> -d --privileged -v /var/run/docker.
 AWS Route53
   - Create a hosted zone following [the aws guide](http://docs.aws.amazon.com/Route53/latest/DeveloperGuide/CreatingHostedZone.html)
   - Launch Route53 service following [the rancher guide](http://docs.rancher.com/rancher/rancher-services/dns-service/)
+
+Create a Multi-Container Application through UI
+- Structure: LB -> WordPress -> MySQL
+- UI > Applications > Get Started page
+- Add Service -> database -> Advanced option -> MYSQL_ROOT_PASSWORD=pass1
+- Add Service -> mywordpress -> Addd database service in Service Links
+- Add Service -> Add Load Balancer -> Set target port
+- Open web browser and check "host_IP:public_port"
+- [More detail instructions](http://docs.rancher.com/rancher/quick-start-guide/)
