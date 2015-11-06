@@ -21,3 +21,7 @@ Rancher agent on other VM
 ```
 sudo docker run -e CATTLE_AGENT_IP=<host_ip> -d --privileged -v /var/run/docker.sock:/var/run/docker.sock rancher/agent:v0.8.2 http://<rancher_ip>:8080/v1/scripts/hashkey
 ``` 
+
+AWS Route53
+  - Create a hosted zone following [the aws guide](http://docs.aws.amazon.com/Route53/latest/DeveloperGuide/CreatingHostedZone.html)
+  - Launch Route53 service following [the rancher guide](http://docs.rancher.com/rancher/rancher-services/dns-service/)
