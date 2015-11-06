@@ -26,11 +26,10 @@ AWS Route53
   - Create a hosted zone following [the aws guide](http://docs.aws.amazon.com/Route53/latest/DeveloperGuide/CreatingHostedZone.html)
   - Launch Route53 service following [the rancher guide](http://docs.rancher.com/rancher/rancher-services/dns-service/)
 
-Create a Multi-Container Application through UI
+Create a Multi-Container Application through UI [detail steps](http://docs.rancher.com/rancher/quick-start-guide/#create-a-multi-container-application)
 - Structure: LB -> WordPress -> MySQL
 - UI > Applications > Get Started page
-- Add Service -> database -> Advanced option -> MYSQL_ROOT_PASSWORD=pass1
-- Add Service -> mywordpress -> Addd database service in Service Links
+- Add Service -> name=database, image=mysql -> Advanced option -> MYSQL_ROOT_PASSWORD=pass1
+- Add Service -> name=wordpress, image=wordpress -> Addd database service in Service Links
 - Add Service -> Add Load Balancer -> Set target port
 - Open web browser and check "host_IP:public_port"
-- [More detail instructions](http://docs.rancher.com/rancher/quick-start-guide/)
